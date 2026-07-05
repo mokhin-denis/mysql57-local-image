@@ -1,0 +1,19 @@
+services:
+  mysql57:
+    image: local/mysql:5.7.44
+    container_name: mysql57
+
+    env_file:
+      - .env
+
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+
+    volumes:
+      - mysql57_data:/var/lib/mysql
+      - ./my.cnf:/etc/mysql/my.cnf:ro
+
+    restart: unless-stopped
+
+volumes:
+  mysql57_data:
